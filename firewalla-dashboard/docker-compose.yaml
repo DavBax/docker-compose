@@ -19,7 +19,7 @@ services:
       - ALL
     cap_add:
       - DAC_OVERRIDE
-    user: "1000:1000"  # INPUT NEEDED: not audited; upstream runs as root. Only try after testing
+    # user: "1000:1000"  # INPUT NEEDED: not audited; upstream runs as root. Only try after testing
     security_opt:
       - no-new-privileges:true
     read_only: true
