@@ -1,0 +1,55 @@
+services:
+  firewalla-dashboard:
+    image: ghcr.io/eibensl/firewalla-dashboard:v1.4
+    container_name: firewalla-dashboard
+    restart: unless-stopped
+    command: ["/bin/sh", "/start-dashboard.sh"]  # Startup script (SSH tunnel to the router + uvicorn on :8080) is inside the image.
+    environment:
+      # TZ: "Europe/London"  # placed in the settings.env file instead
+      FIREWALLA_SSH_USER: "pi"
+      FIREWALLA_HISTORY_FILE: "/data/internet_blocked_hourly.json"
+      FIREWALLA_FLOW_DB: "/data/firewalla_dashboard.db"
+      FIREWALLA_FLOW_HISTORY_HOURS: "24"
+    # Ports commented out (Traefik-only exposure). Upstream default is 8180 -> 8080.
+    # INPUT NEEDED: you will probably want to uncomment this once for the first-time
+    # /setup (see question 3 in the chat), then comment it out again.
+    # ports:
+    #   - "8180:8080"
+    cap_drop:
+      - ALL
+    cap_add:
+      - DAC_OVERRIDE
+    user: "1000:1000"  # INPUT NEEDED: not audited; upstream runs as root. Only try after testing
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m  # holds the SSH key copy and the DB sort files
+    pids_limit: 512
+    mem_limit: 1g  # INPUT NEEDED: confirm 1 GB cap suits pifive (README suggests ~2 GB free)
+    volumes:
+      - /home/davepifive/DockerData/firewalla-dashboard/data:/data
+      - /home/davepifive/DockerData/firewalla-dashboard/logs:/logs
+      - /home/davepifive/DockerData/firewalla-dashboard/secrets:/run/secrets
+    labels:
+      # --- Traefik ---
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-internal"
+      - "traefik.http.routers.firewalla-dashboard.rule=Host(`firewalla-dashboard.thehome.party`)"  # Must ALSO be in FIREWALLA_ALLOWED_HOSTS.
+      # INPUT NEEDED: entrypoint + cert resolver names (copy from another stack)
+      - "traefik.http.routers.firewalla-dashboard.entrypoints=websecure"
+      - "traefik.http.routers.firewalla-dashboard.tls=true"
+      - "traefik.http.services.firewalla-dashboard.loadbalancer.server.port=8080"
+      - "traefik.http.routers.firewalla-dashboard.middlewares=authelia@docker"
+      # --- Glance ---
+      - "glance.name=Firewalla Dashboard"
+      - "glance.icon=di:firewalla"
+      - "glance.url=https://firewalla-dashboard.thehome.party"
+      - "glance.description=Read-only Firewalla network dashboard"
+    networks:
+      - traefik-internal
+      - default
+networks:
+  traefik-internal:
+    external: true
+  default: {}
