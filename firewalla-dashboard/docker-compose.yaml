@@ -1,6 +1,6 @@
 services:
   firewalla-dashboard:
-    image: ghcr.io/eibensl/firewalla-dashboard:v1.4
+    image: ghcr.io/eibensl/firewalla-dashboard:v1.5
     container_name: firewalla-dashboard
     restart: unless-stopped
     command: ["/bin/sh", "/start-dashboard.sh"]  # Startup script (SSH tunnel to the router + uvicorn on :8080) is inside the image.
