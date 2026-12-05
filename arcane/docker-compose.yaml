@@ -71,7 +71,7 @@ services:
       - TZ=Europe/London
     command:
       # --- START HERE: broad allowlist for the observation period ---
-      - '-loglevel=debug'
+      - '-loglevel=info'
       - '-listenip=0.0.0.0'
       - '-allowfrom=arcane,arcane-upgrader'
       - '-allowGET=/(v1\..{1,2}/)?(containers.*|images.*|networks.*|volumes.*|events.*|distribution.*|exec.*|system/df|info|version|_ping)'
