@@ -9,11 +9,11 @@ services:
     volumes:
       - /home/davepifive/DockerData/glances/config:/etc/glances
     environment:
-      - GLANCES_OPT=-w  # web-server mode
+      - GLANCES_OPT=-w  --bind 0.0.0.0  # web-server mode and bind to all interfaces
       - TZ=Europe/London
-      - DOCKER_HOST=tcp://socket-proxy-readonly-vm:2375
+      - DOCKER_HOST=tcp://socket-proxy-readonly-wm:2375
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:61208/api/4/status"]
+      test: ["CMD", "curl", "-f", "http://localhost:61208/healthz"]
       interval: 30s
       timeout: 10s
       retries: 3
