@@ -1,6 +1,6 @@
 services:
   glances:
-    image: index.docker.io/nicolargo/glances:4.5.10
+    image: index.docker.io/nicolargo/glances:5.0.0
     container_name: glances
     restart: unless-stopped
     security_opt:
