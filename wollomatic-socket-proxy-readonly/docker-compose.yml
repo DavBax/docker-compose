@@ -53,7 +53,7 @@ services:
       - '-loglevel=info'
       - '-listenip=0.0.0.0'
       - '-allowfrom=uptimekuma,dozzle,glances,crowdsec,dynacat,10.10.1.1'  # 10. address is how beszel-agent connects, hairpin NAT from 127.0.0.1
-      - '-allowGET=/(v1\..{1,2}/)?(containers.*|images.*|events.*|info|version|_ping)'
+      - '-allowGET=/(v1\..{1,2}/)?(containers.*|images.*|events.*|info|version|_ping|system/df)'
       - '-allowHEAD=/(v1\..{1,2}/)?_ping'
       - '-allowhealthcheck'
       - '-watchdoginterval=3600'
