@@ -41,6 +41,7 @@ services:
       - /home/davepifive/DockerData/traefik/dynamic:/srv/traefik/dynamic
       - /home/davepifive/DockerData/traefik/config:/srv/traefik/config
       - /home/davepifive/DockerData/traefik/plugins:/srv/traefik/plugins
+      - /home/davepifive/DockerData/victoriametrics/vmagent:/srv/victoriametrics/vmagent
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=traefik-internal"
