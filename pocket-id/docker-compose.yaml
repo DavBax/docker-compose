@@ -19,6 +19,7 @@ services:
       - pocket_id_encryption_key
     volumes:
       - /home/davepifive/DockerData/pocket-id/data:/app/data
+      - /home/davepifive/DockerData/pocket-id/cache:/app/cache
     healthcheck:
       test: ["CMD", "/app/pocket-id", "healthcheck"]
       interval: 90s
@@ -27,6 +28,7 @@ services:
       start_period: 10s
     networks:
       - traefik-internal
+      - default
     labels:
       - traefik.enable=true
       - traefik.docker.network=traefik-internal
