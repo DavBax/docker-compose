@@ -1,6 +1,6 @@
 services:
   changedetection:
-    image: ghcr.io/dgtlmoon/changedetection.io:0.71.1
+    image: ghcr.io/dgtlmoon/changedetection.io:0.71.2
     container_name: changedetection
     restart: unless-stopped
     security_opt:
