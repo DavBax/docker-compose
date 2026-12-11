@@ -9,6 +9,7 @@ services:
     environment:
       - TZ=Europe/London
       - USER_CREATION=true
+      - LOG_LEVEL=debug
     volumes:
       - /home/davepifive/DockerData/beszel/data:/beszel_data
       - /home/davepifive/DockerData/beszel/socket:/beszel_socket
