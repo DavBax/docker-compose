@@ -35,7 +35,8 @@ jobs:
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
-          curl -sf -X POST "${GOTIFY_URL}/message?token=${GOTIFY_TOKEN}" \
+          curl -sf -X POST "${GOTIFY_URL}/message" \
+            -H "X-Gotify-Key: ${GOTIFY_TOKEN}" \
             -H "CF-Access-Client-Id: ${CF_ACCESS_CLIENT_ID}" \
             -H "CF-Access-Client-Secret: ${CF_ACCESS_CLIENT_SECRET}" \
             -F "title=Renovate run failed" \
