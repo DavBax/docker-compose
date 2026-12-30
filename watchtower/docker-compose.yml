@@ -1,6 +1,6 @@
 services:
   watchtower:
-    image: index.docker.io/nickfedor/watchtower:1.26.0
+    image: index.docker.io/nickfedor/watchtower:1.27.0
     container_name: watchtower
     restart: unless-stopped
     security_opt:
