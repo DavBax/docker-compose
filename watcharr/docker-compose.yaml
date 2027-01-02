@@ -1,0 +1,42 @@
+# ~/docker-compose/watcharr/docker-compose.yaml
+# Data: /home/davepifive/DockerData/watcharr/data (database, cache, config)
+# Upstream: https://github.com/sbondCo/Watcharr/blob/dev/docker-compose.yml
+# No .env or secrets files: Plex Host is set in the web UI (server settings).
+# The database holds your Plex account token - protect the data dir and its backups.
+
+services:
+  watcharr:
+    image: ghcr.io/sbondco/watcharr:v4.6.1
+    container_name: watcharr
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    # user: "1000:1000"  # not yet audited
+    # cap_drop:          # not yet audited
+    #   - ALL
+    # mem_limit: 256M    # check real usage first
+    volumes:
+      - /home/davepifive/DockerData/watcharr/data:/data
+    environment:
+      TZ: Europe/London
+    networks:
+      - default
+      - traefik-internal
+    labels:
+      # Traefik
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-internal"
+      - "traefik.http.routers.watcharr.rule=Host(`watcharr.thehome.party`)"
+      - "traefik.http.routers.watcharr.entrypoints=websecure"
+      - "traefik.http.routers.watcharr.tls=true"
+      - "traefik.http.services.watcharr.loadbalancer.server.port=3080"
+      # Keep enabled: Plex sign-in can create accounts even with signups turned off
+      - "traefik.http.routers.watcharr.middlewares=authelia@docker"
+      # Glance
+      - "glance.name=Watcharr"
+      - "glance.icon=sh:watcharr"
+      - "glance.url=https://watcharr.thehome.party"
+      - "glance.description=Movie and TV watch list"
+networks:
+  traefik-internal:
+    external: true
